@@ -6,7 +6,7 @@
 /*   By: moait-mo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 15:29:25 by moait-mo          #+#    #+#             */
-/*   Updated: 2026/11/28 06:38:51 by moait-mo         ###   ########.fr       */
+/*   Updated: 2026/11/30 18:13:50 by moait-mo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,7 @@ int	check_arg(char **argv, int argc)
 			else if (argv[i][j] == '-' && sign == 1)
 				return (1);
 			else
-				return (1);	
+				return (1);
 			j++;
 		}
 		i ++;
@@ -57,14 +57,14 @@ int	check_arg(char **argv, int argc)
 	return (0);
 }
 
-int	check_duplecate(t_list *stack, size_t size)
+int	check_duplecate(t_stack *stack, size_t size)
 {
 	int	tmp[size];
 	int	i;
 	int	j;
 
 	i = 0;
-	tmp[i] = *(((int *)stack->content));
+	tmp[i] = stack->content;
 	stack = stack->next;
 	i ++;
 	while (i < size)
@@ -72,28 +72,26 @@ int	check_duplecate(t_list *stack, size_t size)
 		j = 0;
 		while (j < i)
 		{
-			if (tmp[j] == *((int *)(stack->content)))
+			if (tmp[j] == stack->content)
 				return (1);
 			j ++;
 		}
-		tmp[i] = *(((int *)stack->content));
+		tmp[i] = stack->content;
 		stack = stack->next;
 		i ++;
 	}
 	return (0);
 }
 
-// kolshi imshi l check_arg(fill_stack)
-t_list	*fill_stack(char **arg, int argc)
+t_stack	*fill_stack(char **arg, int argc)
 {
  	char 	**arr;
         int	i;
 	int	j;
-        t_list	*stack;
-        t_list	*new;
-	int	*n;
+        t_stack	*a;
+        t_stack	*new;
 
-        stack = NULL;
+        a = NULL;
         i = 0;
 	if (check_arg(arg, argc))
 		return (NULL);
@@ -103,19 +101,15 @@ t_list	*fill_stack(char **arg, int argc)
          	j = 0;
 		while (arr[j])
 		{
-			n = malloc (sizeof(int));
-			if (n == NULL)
-				return (NULL);
-			*n = ft_atoi(arr[j]);
-			new = ft_lstnew(n);
-        	        ft_lstadd_front(&stack, new);
+			new = ft_stacknew(ft_atoi(arr[j]));
+        	        ft_stackadd(&a, new);
 			j++;
 		}
 		i++;
 	}
-	if (check_duplecate(stack, ft_lstsize(stack)))
+	if (check_duplecate(a, ft_stacksize(a)))
 		return (NULL);
-	return (stack);
+	return (a);
 }
 
 #include <stdio.h>
@@ -125,28 +119,30 @@ int	main(int argc, char **argv)
 	int i;
 	enum flags {simple, medium, complex, adaptive, none};
 	enum flags flag;
-	t_list *stack;
+	t_stack *a;
+	t_stack	*b;
 
 	i = 1;
+	b = NULL;
 	flag = check_flags(argv[i]);
 	if (flag != none)
 		i ++;
-	stack = fill_stack(argv + i, argc - i);
-//	if (flag == simple)
-		//do somthine;
+	a = fill_stack(argv + i, argc - i);
+	if (flag == simple)
+		simple_insertion(a, b);
 //	else if (flag == medium)
 		//do medium
 //	else if (flag == complex)
 		//do coplex
 //	else if (flag == adaptive || flag == none)
 		// do adaptive
-	if (stack == NULL)
-		printf("error");	
+	printf ("%f\n", compute_disorder(a));
+	/*if (stack == NULL)
+		printf("error");
 	while (stack)
 	{
 		printf ("%d\n", *((int *)(stack->content)));
 		stack = stack->next;
-	}
-	printf ("%f", compute_disorder(stack));
+	}*/
 	return (0);
 }

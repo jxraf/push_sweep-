@@ -6,11 +6,40 @@
 /*   By: moait-mo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 06:28:22 by moait-mo          #+#    #+#             */
-/*   Updated: 2026/11/28 06:30:48 by moait-mo         ###   ########.fr       */
+/*   Updated: 2026/11/30 18:00:27 by moait-mo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+#ifndef PUSH_SWAP_H
+#define PUSH_SWAP_H
+
 #include "libft.h"
 
-float   compute_disorder(t_list *a);
-void    pb(t_list **stacka, t_list **stackb);
+typedef struct	s_stack
+{
+	int	index;
+	struct	s_stack	*next;
+	int	content;
+}	t_stack;
 
+double	compute_disorder(t_stack *a);
+void    pb(t_stack **stacka, t_stack **stackb);
+void    simple_insertion(t_stack *a, t_stack *b);
+t_stack *ft_stacknew(int content);
+void    ft_stackadd(t_stack **lst, t_stack *new);
+size_t  ft_stacksize(t_stack *a);
+void    swap(t_stack **stacka);
+void push(t_stack **stacka, t_stack **stackb);
+void    rotate(t_stack **stacka);
+void    rev_rotate(t_stack **stacka);
+void    pa(t_stack **a, t_stack **b);
+void    sa(t_stack **a);
+void    ra(t_stack **a);
+void    rra(t_stack **a);
+void    rrr(t_stack **a, t_stack **b);
+void    pb(t_stack **b, t_stack **a);
+void    sb(t_stack **b);
+void    rb(t_stack **b);
+void    rrb(t_stack **b);
+
+#endif

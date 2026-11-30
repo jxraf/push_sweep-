@@ -6,12 +6,12 @@
 /*   By: moait-mo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 12:02:23 by moait-mo          #+#    #+#             */
-/*   Updated: 2026/11/28 17:55:56 by moait-mo         ###   ########.fr       */
+/*   Updated: 2026/11/30 18:18:07 by moait-mo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-#include "libft.h"
+#include "push_swap.h"
 
-static	int	*stack_to_arr(t_list *a, int stack_size)
+static	int	*stack_to_arr(t_stack *a, int stack_size)
 {
 	int	i;
 	int	*arr;
@@ -22,7 +22,7 @@ static	int	*stack_to_arr(t_list *a, int stack_size)
 		 return (NULL);
 	 while (a)
 	 {
-		 arr[i] = *((int *)(a->content));
+		 arr[i] = a->content;
 		 i ++;
 		 a = a->next;
 	 }
@@ -31,8 +31,8 @@ static	int	*stack_to_arr(t_list *a, int stack_size)
 
 double	compute_disorder(t_list *a)
 {
-	 float	mistakes;
-	 float	total_pairs;
+	 double	mistakes;
+	 double	total_pairs;
 	 int	i;
 	 int	j;
 	 size_t	stack_size;
@@ -57,7 +57,7 @@ double	compute_disorder(t_list *a)
 	 }
 	 return (mistakes / total_pairs);
 }
-
+/*
 #include <stdio.h>
 void    print_stacks(t_list *a, t_list *b)
 {
@@ -84,7 +84,7 @@ int	main (void )
 	int i;
 
 	 i = 5;
-        int a[6] = {2, 1, 3, 6, 5, 8};
+        int a[6] = {1, 2, 3, 5, 6, 4};
         t_list *new = ft_lstnew(&a[i]);
         stacka = new;
         i --;
@@ -95,7 +95,7 @@ int	main (void )
                 i --;
         }
 	print_stacks(stacka, stacka);
-	float disorder = compute_disorder(stacka);
+	double disorder = compute_disorder(stacka);
 
 	printf ("%f", disorder);
-}
+}*/

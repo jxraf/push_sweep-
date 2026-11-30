@@ -6,61 +6,69 @@
 /*   By: moait-mo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 11:55:10 by moait-mo          #+#    #+#             */
-/*   Updated: 2026/11/28 06:16:09 by moait-mo         ###   ########.fr       */
+/*   Updated: 2026/11/30 17:53:32 by moait-mo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-#include "libft.h"
-
-void	pb(t_list **stacka, t_list **stackb)
-{
-	t_list *tmp;
-
-	tmp = NULL;
-	if (*stacka)
-		tmp = (*stacka)->next;
-	ft_lstadd_front(stackb, *stacka);
-	*stacka = tmp;
-
-}
-
-void	sb(t_list **stackb)
-{
-	t_list	*tmp;
-	t_list	*top_element;
-	if (*stackb == NULL || (*stackb)->next == NULL)
-		return ;
-	tmp = (*stackb)->next;
-	(*stackb)->next = (*stackb)->next->next;
-	tmp->next= *stackb;
-	*stackb = tmp;
-}
-
-void	rrb(t_list **stackb)
-{
-	t_list	*befor_last;
-	t_list	*last;
-
-	befor_last = *stackb;
-	last = ft_lstlast(*stackb);
-	while (befor_last->next->next)
-		befor_last = befor_last->next;
-	last->next = *stackb;
-    	*stackb = last;
-	befor_last->next = NULL;
-}
-
-void	rb(t_list **stackb)
-{
-	t_list	*last;
-
-	last = ft_lstlast(*stackb);
-	last->next = *stackb;
-	*stackb = (*stackb)->next;
-	last->next->next = NULL;
-}
-
+#include "push_swap.h"
 #include <stdio.h>
-void	print_stacks(t_list *a, t_list *b)
+
+void	pa(t_stack **a, t_stack **b)
+{
+	push(b, a);
+	printf("pa");
+}
+
+void	sa(t_stack **a)
+{
+	swap(a);
+	printf("sa");
+}
+
+void	ra(t_stack **a)
+{
+	rotate(a);
+	printf("ra");
+}
+
+void	rra(t_stack **a)
+{
+	rev_rotate(a);
+	printf("rra");
+}
+
+void	rrr(t_stack **a, t_stack **b)
+{
+	rev_rotate(a);
+	rev_rotate(b);
+	printf("rrr");
+}
+void	pb(t_stack **b, t_stack **a)
+{
+	push(a, b);
+	printf("pb");
+}
+
+void	sb(t_stack **b)
+{
+	swap(b);
+	printf("sb");
+}
+
+void	rb(t_stack **b)
+{
+	rotate(b);
+	printf("rb");
+}
+
+void	rrb(t_stack **b)
+{
+	rev_rotate(b);
+	printf("rrb");
+}
+
+/*
+#include <stdio.h>
+void	print_stacks(t_stack *a, t_stack *b)
 {
 	while (a || b)
 	{
@@ -69,7 +77,9 @@ void	print_stacks(t_list *a, t_list *b)
 			printf("%d  ", *((int *)a->content));
 			a = a->next;
 		}
-		if (b)
+		 ft_printf("pa");
+}
+if (b)
 		{
 			printf("%d", *((int *)b->content));
 			b = b->next;
@@ -78,7 +88,6 @@ void	print_stacks(t_list *a, t_list *b)
 	}
 	printf ("_  _\na  b\n--------------\n");
 }
-/*
 int	main(void )
 {
 	t_list	*stackb;
