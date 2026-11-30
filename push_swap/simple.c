@@ -6,7 +6,7 @@
 /*   By: moait-mo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 10:19:34 by moait-mo          #+#    #+#             */
-/*   Updated: 2026/11/30 17:56:58 by moait-mo         ###   ########.fr       */
+/*   Updated: 2026/11/30 19:22:58 by moait-mo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "push_swap.h"
@@ -31,21 +31,24 @@ void	simple_insertion(t_stack *a, t_stack *b)
 	size_t	size;
 	int	i;
 	int	j;
+	t_stack	*temp;
 
 	j = 0;
 	i = 0;
 	size = ft_stacksize(a);
 	while (i < size)
 	{
+		temp = b;
 		if (b == NULL)
 		{
 			pb(&a,&b);
 			continue;
 		}
-		while (a->content < b->content)
+		while (temp != NULL && a->content < temp->content)
 		{
 			rb(&b);
-			j ++;
+			temp = temp->next;
+			j++;
 		}
 		pb(&a,&b);
 		while (j > 0)

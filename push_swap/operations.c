@@ -6,7 +6,7 @@
 /*   By: moait-mo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 11:55:10 by moait-mo          #+#    #+#             */
-/*   Updated: 2026/11/30 17:53:32 by moait-mo         ###   ########.fr       */
+/*   Updated: 2026/11/30 18:57:15 by moait-mo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "push_swap.h"
@@ -15,55 +15,55 @@
 void	pa(t_stack **a, t_stack **b)
 {
 	push(b, a);
-	printf("pa");
+	printf("pa\n");
 }
 
 void	sa(t_stack **a)
 {
 	swap(a);
-	printf("sa");
+	printf("sa\n");
 }
 
 void	ra(t_stack **a)
 {
 	rotate(a);
-	printf("ra");
+	printf("ra\n");
 }
 
 void	rra(t_stack **a)
 {
 	rev_rotate(a);
-	printf("rra");
+	printf("rra\n");
 }
 
 void	rrr(t_stack **a, t_stack **b)
 {
 	rev_rotate(a);
 	rev_rotate(b);
-	printf("rrr");
+	printf("rrr\n");
 }
 void	pb(t_stack **b, t_stack **a)
 {
 	push(a, b);
-	printf("pb");
+	printf("pb\n");
 }
 
 void	sb(t_stack **b)
 {
 	swap(b);
-	printf("sb");
+	printf("sb\n");
 }
 
 void	rb(t_stack **b)
 {
 	rotate(b);
-	printf("rb");
+	printf("rb\n");
 }
 
 void	rrb(t_stack **b)
 {
 	rev_rotate(b);
-	printf("rrb");
+	printf("rrb\n");
 }
 
 /*

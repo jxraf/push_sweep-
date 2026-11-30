@@ -6,7 +6,7 @@
 /*   By: moait-mo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 15:29:25 by moait-mo          #+#    #+#             */
-/*   Updated: 2026/11/30 18:13:50 by moait-mo         ###   ########.fr       */
+/*   Updated: 2026/11/30 19:27:09 by moait-mo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -128,6 +128,8 @@ int	main(int argc, char **argv)
 	if (flag != none)
 		i ++;
 	a = fill_stack(argv + i, argc - i);
+	if (a == NULL)
+		return (printf("error"), 1);
 	if (flag == simple)
 		simple_insertion(a, b);
 //	else if (flag == medium)
@@ -137,12 +139,17 @@ int	main(int argc, char **argv)
 //	else if (flag == adaptive || flag == none)
 		// do adaptive
 	printf ("%f\n", compute_disorder(a));
-	/*if (stack == NULL)
-		printf("error");
-	while (stack)
+	while (a && b)
 	{
-		printf ("%d\n", *((int *)(stack->content)));
-		stack = stack->next;
-	}*/
+		if (b)
+		{
+		 printf ("%d\n", (b->content));
+                b = b->next;
+// error nan we 
+		}
+		if (a){
+		printf ("%d\n", (a->content));
+		a = a->next;
+	}}
 	return (0);
 }

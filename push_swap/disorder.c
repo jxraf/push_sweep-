@@ -6,7 +6,7 @@
 /*   By: moait-mo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 12:02:23 by moait-mo          #+#    #+#             */
-/*   Updated: 2026/11/30 18:18:07 by moait-mo         ###   ########.fr       */
+/*   Updated: 2026/11/30 18:35:21 by moait-mo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "push_swap.h"
@@ -29,7 +29,7 @@ static	int	*stack_to_arr(t_stack *a, int stack_size)
 	 return (arr);
 }
 
-double	compute_disorder(t_list *a)
+double	compute_disorder(t_stack *a)
 {
 	 double	mistakes;
 	 double	total_pairs;
@@ -41,7 +41,7 @@ double	compute_disorder(t_list *a)
 	 mistakes = 0;
 	 i = 0;
 	 total_pairs = 0;
-	 stack_size = ft_lstsize(a);
+	 stack_size = ft_stacksize(a);
 	 arr = stack_to_arr(a, stack_size);
 	 while (i < stack_size)
 	 {
