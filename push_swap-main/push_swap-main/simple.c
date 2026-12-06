@@ -11,62 +11,31 @@
 /* ************************************************************************** */
 #include "push_swap.h"
 
-int	shortest_rotation_r(t_stack *a, t_stack *b, int sizeb)
-{
-	int	i;
-
-	i = 0;
-	sizeb = sizeb / 2;
-	while (a->content < b->content && sizeb)
-	{
-		sizeb --;
-		b = b->next;
-	}
-	if (sizeb != 0)
-		return (0);
-	return (1);
-}
-
 void	simple_insertion(t_stack **a, t_stack **b)
 {
-	size_t	sizea;
-	int	i;
 	int	j;
-	size_t	sizeb;
-	int	rb1;
+	int	sizeb;
 
-	j = 0;
-	i = 0;
-	sizea = ft_stacksize(*a);
-	while (i < sizea)
+	while (*a)
 	{
-		sizeb = ft_stacksize(*b);
-
+		sizeb = (int)ft_stacksize(*b);
+		j = 0;
 		if (*b == NULL)
 		{
-			pb(b,a);
-			i++;
+			pb(b, a);
 			continue ;
 		}
-		rb1 = shortest_rotation_r(*a, *b, sizeb);
-		while (a && j < sizeb && (*a)->content < (*b)->content)
+		while (j < sizeb && (*a)->content < (*b)->content)
 		{
-			if (rb1)
-				rb(b);
-			else
-				rrb(b);
+			rb(b);
 			j++;
 		}
-		pb(b,a);
+		pb(b, a);
 		while (j > 0)
 		{
-			if (rb1)
-				rrb(b);
-			else
-				rb(b);
+			rrb(b);
 			j--;
 		}
-		i++;
 	}
 	while (*b)
 		pa(a, b);
