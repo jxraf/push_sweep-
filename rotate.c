@@ -1,0 +1,50 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   rotate.c                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ajenah <ajenah@student.1337.ma>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/03 21:55:13 by ajenah            #+#    #+#             */
+/*   Updated: 2026/12/03 21:56:01 by ajenah           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "push_swap.h"
+
+static void	ft_rotate_one(t_stack **stack_p)
+{
+	t_stack	*first;
+	t_stack	*last;
+
+	if (!stack_p || !*stack_p || !(*stack_p)->next)
+		return ;
+	first = *stack_p;
+	*stack_p = first->next;
+	first->next = NULL;
+	last = *stack_p;
+	while (last->next)
+		last = last->next;
+	last->next = first;
+}
+
+void	ft_rotate(t_stack **stack_a, t_stack **stack_b)
+{
+	ft_rotate_one(stack_a);
+	ft_rotate_one(stack_b);
+}
+
+void	ra(t_stack **stack_a)
+{
+	ft_rotate(stack_a, NULL);
+}
+
+void	rb(t_stack **stack_b)
+{
+	ft_rotate(NULL, stack_b);
+}
+
+void	rr(t_stack **stack_a, t_stack **stack_b)
+{
+	ft_rotate(stack_a, stack_b);
+}
